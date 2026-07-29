@@ -1,2 +1,3 @@
-# personal-ai-assistant-frontend
-Modern React frontend for a Personal AI Assistant with AI chat, authentication, and conversation history.
+# AI Conversational Agent Frontend
+
+Frontend application for AI Conversational Agent built with React, Vite, and Tailwind CSS.
