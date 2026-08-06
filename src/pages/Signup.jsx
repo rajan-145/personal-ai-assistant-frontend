@@ -1,9 +1,12 @@
-import AuthLayout from "../layouts/AuthLayout";
-import HeroSection from "../components/auth/HeroSection";
-import AuthCard from "../components/auth/AuthCard";
+import AuthLayout from "../layouts/AuthLayout"
+import SignupForm from "../components/auth/SignupForm";
 
-function Signup() {
-  return <AuthLayout left={<HeroSection />} right={<AuthCard />} />;
+function SignupPage() {
+  return (
+    <AuthLayout>
+      <SignupForm />
+    </AuthLayout>
+  );
 }
 
-export default Signup;
+export default SignupPage;
