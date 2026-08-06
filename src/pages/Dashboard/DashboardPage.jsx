@@ -4,13 +4,6 @@ import { useNavigate } from "react-router-dom";
 import { removeToken } from "../../services/auth.service";
 
 function DashboardPage() {
-  const navigate = useNavigate();
-
-  const handleLogout = () => {
-    removeToken();
-    navigate("/login");
-  };
-
   return (
     <div className="min-h-screen bg-[#071018] text-white">
       {/* Header */}
@@ -27,14 +20,6 @@ function DashboardPage() {
               <p className="text-sm text-slate-400">Production Dashboard</p>
             </div>
           </div>
-
-          <button
-            onClick={handleLogout}
-            className="flex items-center gap-2 rounded-xl border border-red-500/20 bg-red-500/10 px-5 py-3 text-red-400 transition hover:bg-red-500/20"
-          >
-            <LogOut size={18} />
-            Logout
-          </button>
         </div>
       </header>
 

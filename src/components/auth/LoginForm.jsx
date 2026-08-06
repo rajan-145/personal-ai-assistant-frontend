@@ -35,7 +35,7 @@ function LoginForm() {
 
       saveToken(response.data.token);
 
-      navigate("/dashboard");
+      navigate("/chat");
     } catch (error) {
       setServerError(
         error?.response?.data?.message || error.message || "Unable to login.",
