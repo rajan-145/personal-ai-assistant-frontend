@@ -9,6 +9,7 @@ import Button from "../common/Button";
 import FormError from "../common/FormError";
 import InputField from "../common/InputField";
 import PasswordField from "../common/PasswordField";
+import { saveToken } from "../../services/auth.service";
 
 function LoginForm() {
   const navigate = useNavigate();
@@ -32,12 +33,9 @@ function LoginForm() {
 
       const response = await login(data);
 
-      alert(response.message);
+      saveToken(response.data.token);
 
-      // TODO:
-      // localStorage.setItem("accessToken", response.data.accessToken);
-
-      navigate("/dashboard");
+      navigate("/chat");
     } catch (error) {
       setServerError(
         error?.response?.data?.message || error.message || "Unable to login.",
