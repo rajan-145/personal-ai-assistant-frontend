@@ -33,7 +33,7 @@ function Sidebar() {
           <MessageSquare size={24} />
         </NavLink>
 
-        <NavLink to="/profile" className={menuClass} title="Profile">
+        <NavLink to="/profile1" className={menuClass} title="Profile">
           <User size={24} />
         </NavLink>
       </div>

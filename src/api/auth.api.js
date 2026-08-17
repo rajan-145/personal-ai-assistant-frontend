@@ -15,3 +15,15 @@ export const login = async (payload) => {
     throw error;
   }
 };
+
+export const getCurrentUser = async () => {
+  const response = await api.get("/auth/me");
+
+  return response.data;
+};
+
+export const updateCurrentUser = async (data) => {
+  const response = await api.patch("/profile/update", data);
+
+  return response.data;
+};

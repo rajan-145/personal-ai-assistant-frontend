@@ -2,10 +2,10 @@ import { Navigate, Route, Routes } from "react-router-dom";
 
 import SignupPage from "./pages/Signup";
 import LoginPage from "./pages/Login";
-import DashboardPage from "./pages/Dashboard/DashboardPage";
 import ChatPage from "./pages/Chat/ChatPage";
 import MainLayout from "./layouts/MainLayout";
 import ProtectedRoute from "./components/auth/ProtectedRoute";
+import ProfilePage from "./pages/Profile/ProfilePage";
 
 function App() {
   return (
@@ -21,7 +21,7 @@ function App() {
       <Route element={<ProtectedRoute />}>
         <Route element={<MainLayout />}>
           <Route path="/chat" element={<ChatPage />} />
-          <Route path="/profile" element={<DashboardPage />} />
+          <Route path="/profile" element={<ProfilePage />} />
         </Route>
       </Route>
 
