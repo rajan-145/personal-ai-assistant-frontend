@@ -7,3 +7,9 @@ export const sendMessage = async (message) => {
 
   return response.data;
 };
+
+export const getChatHistory = async () => {
+  const response = await api.get("/chat");
+
+  return response.data;
+};

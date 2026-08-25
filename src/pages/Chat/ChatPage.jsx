@@ -1,12 +1,35 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
-import { sendMessage } from "../../api/chat.api";
+import { sendMessage, getChatHistory } from "../../api/chat.api";
 
 import ChatInput from "../../components/chat/ChatInput";
 import ChatMessage from "../../components/chat/ChatMessages";
 
 function ChatPage() {
   const [messages, setMessages] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const loadChatHistory = async () => {
+      try {
+        const response = await getChatHistory();
+
+        const chatMessages = (response.data || []).map((chat) => ({
+          id: chat._id,
+          role: chat.direction === "incoming" ? "user" : "assistant",
+          content: chat.message,
+        }));
+
+        setMessages(chatMessages);
+      } catch (error) {
+        console.error("Failed to load chat history:", error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    loadChatHistory();
+  }, []);
 
   const handleSend = async (message) => {
     const userMessage = {
@@ -26,18 +49,22 @@ function ChatPage() {
         content: response.data.reply,
       };
 
-      console.log("aiMessage ==>", aiMessage);
-
       setMessages((prev) => [...prev, aiMessage]);
     } catch (error) {
-      console.error(error);
+      console.error("Failed to send message:", error);
     }
   };
 
   return (
     <div className="flex h-full flex-col">
       <div className="flex-1 overflow-y-auto">
-        <ChatMessage messages={messages} />
+        {isLoading ? (
+          <div className="flex h-full items-center justify-center">
+            <p className="text-sm text-slate-400">Loading conversation...</p>
+          </div>
+        ) : (
+          <ChatMessage messages={messages} />
+        )}
       </div>
 
       <ChatInput onSend={handleSend} />
