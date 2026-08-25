@@ -7,13 +7,9 @@ export const signup = async (userData) => {
 };
 
 export const login = async (payload) => {
-  try {
-    const { data } = await api.post("/auth/login", payload);
+  const { data } = await api.post("/auth/login", payload);
 
-    return data;
-  } catch (error) {
-    throw error;
-  }
+  return data;
 };
 
 export const getCurrentUser = async () => {
