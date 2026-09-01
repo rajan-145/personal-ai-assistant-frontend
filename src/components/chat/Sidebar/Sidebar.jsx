@@ -1,4 +1,4 @@
-import { Bot, MessageSquare, User, LogOut } from "lucide-react";
+import { Bot, MessageSquare, Calendar, User, LogOut } from "lucide-react";
 import { NavLink, useNavigate } from "react-router-dom";
 
 import { removeToken } from "../../../services/auth.service";
@@ -31,6 +31,10 @@ function Sidebar() {
       <div className="flex flex-1 flex-col items-center gap-5">
         <NavLink to="/chat" className={menuClass} title="Chat">
           <MessageSquare size={24} />
+        </NavLink>
+
+        <NavLink to="/appointments" className={menuClass} title="Appointments">
+          <Calendar size={24} />
         </NavLink>
 
         <NavLink to="/profile" className={menuClass} title="Profile">
