@@ -52,8 +52,6 @@ function ProfilePage() {
       setIsSaving(true);
 
       await updateCurrentUser(formData);
-
-      console.log("Profile updated successfully");
     } catch (error) {
       console.error("Failed to update profile:", error);
     } finally {
