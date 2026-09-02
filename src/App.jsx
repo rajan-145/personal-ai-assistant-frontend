@@ -7,6 +7,7 @@ import MainLayout from "./layouts/MainLayout";
 import ProtectedRoute from "./components/auth/ProtectedRoute";
 import ProfilePage from "./pages/Profile/ProfilePage";
 import AppointmentsPage from "./pages/Appointments/AppointmentsPage";
+import SummaryPage from "./pages/Summary/SummaryPage";
 
 function App() {
   return (
@@ -22,6 +23,7 @@ function App() {
       <Route element={<ProtectedRoute />}>
         <Route element={<MainLayout />}>
           <Route path="/chat" element={<ChatPage />} />
+          <Route path="/summary" element={<SummaryPage />} />
           <Route path="/appointments" element={<AppointmentsPage />} />
           <Route path="/profile" element={<ProfilePage />} />
         </Route>
