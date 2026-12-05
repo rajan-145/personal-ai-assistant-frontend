@@ -47,7 +47,7 @@ function SignupForm() {
 
       navigate("/login");
     } catch (error) {
-      console.log("error ===>", error);
+      console.error("Signup error:", error);
 
       setServerError(
         error?.response?.data?.message ||
